@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="NetStarter.Api/NetStarter.Api.csproj" />
+  <Project Path="NetStarter.Application/NetStarter.Application.csproj" />
+  <Project Path="NetStarter.Domain/NetStarter.Domain.csproj" />
+  <Project Path="NetStarter.Infrastructure/NetStarter.Infrastructure.csproj" />
+</Solution>
