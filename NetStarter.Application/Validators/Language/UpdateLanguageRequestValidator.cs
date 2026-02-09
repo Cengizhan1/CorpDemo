@@ -1,3 +1,4 @@
+using FluentValidation;
 using NetStarter.Application.DTOs.Language;
 
 namespace NetStarter.Application.Validators.Language;

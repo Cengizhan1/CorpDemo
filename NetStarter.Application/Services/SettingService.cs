@@ -1,6 +1,11 @@
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using NetStarter.Application.DTOs.Common;
 using NetStarter.Application.DTOs.Setting;
 using NetStarter.Application.Interfaces;
+using NetStarter.Domain.Entities;
+using NetStarter.Domain.Exceptions;
+using NetStarter.Domain.Interfaces;
 
 namespace NetStarter.Application.Services;
 
@@ -25,12 +30,15 @@ public class SettingService
     }
 
     protected override string GetCacheKeyForList(PaginationRequest request)
+        => GetCacheKeyForAll();
+
+    private string GetCacheKeyForAll()
     {
         if (_languageContext.IsAdminRequest)
-            return $"{nameof(Setting)}:admin:list:{request.Page}:{request.PageSize}";
+            return $"{nameof(Setting)}:admin:list:all";
 
         var lang = _languageContext.CurrentLanguage ?? "default";
-        return $"{nameof(Setting)}:restapi:{lang}:list:{request.Page}:{request.PageSize}";
+        return $"{nameof(Setting)}:restapi:{lang}:list:all";
     }
 
     private string GetCacheKeyForKey(string key)
@@ -80,6 +88,29 @@ public class SettingService
         }
 
         return dto;
+    }
+
+    public async Task<ApiResponse<List<SettingDto>>> GetAllAsync()
+    {
+        if (_cacheService is not null)
+        {
+            var cacheKey = GetCacheKeyForAll();
+            var cached = await _cacheService.GetAsync<List<SettingDto>>(cacheKey);
+            if (cached is not null)
+                return ApiResponse<List<SettingDto>>.Succeed(cached);
+        }
+
+        var entities = await BuildQuery()
+            .OrderBy(x => x.Group)
+            .ThenBy(x => x.Key)
+            .ToListAsync();
+
+        var dtos = entities.Select(MapToDto).ToList();
+
+        if (_cacheService is not null)
+            await _cacheService.SetAsync(GetCacheKeyForAll(), dtos, GetCacheExpiration());
+
+        return ApiResponse<List<SettingDto>>.Succeed(dtos);
     }
 
     public async Task<ApiResponse<SettingDto>> GetByKeyAsync(string key)

@@ -1,3 +1,5 @@
+using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
 using NetStarter.Application.Interfaces;
 using NetStarter.Application.Services;
 
@@ -14,6 +16,11 @@ public static class ServiceRegistration
         services.AddScoped<ILanguageService, LanguageService>();
         services.AddScoped<IFileService, FileService>();
         services.AddScoped<ISettingService, SettingService>();
+        services.AddScoped<ITagService, TagService>();
+        services.AddScoped<IProductCategoryService, ProductCategoryService>();
+        services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IProjectService, ProjectService>();
+        services.AddScoped<IGalleryService, GalleryService>();
 
         return services;
     }

@@ -1,3 +1,13 @@
+using System.Security.Claims;
+using FluentValidation;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using NetStarter.Application.DTOs.Auth;
+using NetStarter.Application.DTOs.Common;
+using NetStarter.Application.Interfaces;
+using NetStarter.Domain.Exceptions;
 using NetStarter.Infrastructure.Context;
 using NetStarter.Infrastructure.Identity;
 using ValidationException = NetStarter.Domain.Exceptions.ValidationException;

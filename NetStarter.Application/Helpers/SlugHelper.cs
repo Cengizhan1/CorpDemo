@@ -1,3 +1,6 @@
+using System.Text;
+using System.Text.RegularExpressions;
+
 namespace NetStarter.Application.Helpers;
 
 public static partial class SlugHelper

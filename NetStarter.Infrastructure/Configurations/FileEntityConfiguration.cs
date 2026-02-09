@@ -1,3 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using NetStarter.Domain.Entities;
+
 namespace NetStarter.Infrastructure.Configurations;
 
 public class FileEntityConfiguration : IEntityTypeConfiguration<FileEntity>

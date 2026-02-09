@@ -1,7 +1,11 @@
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using NetStarter.Application.DTOs.Common;
 using NetStarter.Application.DTOs.SampleEntity;
 using NetStarter.Application.Helpers;
 using NetStarter.Application.Interfaces;
+using NetStarter.Domain.Entities;
+using NetStarter.Domain.Interfaces;
 
 namespace NetStarter.Application.Services;
 

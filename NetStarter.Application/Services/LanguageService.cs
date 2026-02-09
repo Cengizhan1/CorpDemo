@@ -1,5 +1,8 @@
+using AutoMapper;
 using NetStarter.Application.DTOs.Language;
 using NetStarter.Application.Interfaces;
+using NetStarter.Domain.Entities;
+using NetStarter.Domain.Interfaces;
 
 namespace NetStarter.Application.Services;
 

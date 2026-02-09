@@ -1,0 +1,18 @@
+namespace NetStarter.Application.DTOs.Gallery;
+
+public class UpdateGalleryRequest
+{
+    public string Name { get; set; } = default!;
+    public string? Description { get; set; }
+    public string? DescriptionShort { get; set; }
+    public int DisplayOrder { get; set; }
+    public string? Slug { get; set; }
+    public string? MetaTitle { get; set; }
+    public string? MetaDescription { get; set; }
+
+    public Guid? ImageId { get; set; }
+
+    public List<Guid>? ImageIds { get; set; }
+    public List<Guid>? TagIds { get; set; }
+    public List<GalleryTranslationDto>? Translations { get; set; }
+}
