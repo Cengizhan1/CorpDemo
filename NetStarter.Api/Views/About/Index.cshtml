@@ -1,0 +1,106 @@
+<!-- Hero Section -->
+<section class="w-full bg-neutral-50 dark:bg-background-dark">
+    <div class="max-w-[960px] mx-auto px-4 py-6 md:py-10">
+        <div class="flex flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-xl items-center justify-center p-8 min-h-[480px] shadow-sm relative overflow-hidden" style='background-image: linear-gradient(rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbpwM3CD-jkWDWnZGKri4-zSCNGzsnLksPOwG8NSOICo815X4a5uoVkV6iNd6073TqrWH2iOQ8ZA1a56VnSC1dr7STT7G2lFeEZKy21fxPbeJZx_m2O46UNGgpRXdI5JSiZKEwDLybebGEvAPm-VRiKpUDH89tifIIkzQDS-S2RIjP_Sl7psW58zUlcyGPr3n-cgcJoPruub5709fn6afV0QxRQH_8AElPppfLHrI-APrDBtYgUpxHh8qjn-LN6y90Rki-jUDG8MY");'>
+            <div class="flex flex-col gap-4 text-center z-10 max-w-2xl">
+                <h1 class="text-white text-4xl md:text-5xl font-black leading-tight tracking-[-0.033em] drop-shadow-md">
+                    Innovating for Tomorrow
+                </h1>
+                <h2 class="text-white/90 text-base md:text-lg font-normal leading-relaxed drop-shadow-sm">
+                    Building sustainable solutions for a global future. We are dedicated to transforming industries through technology and integrity.
+                </h2>
+            </div>
+            <div class="flex gap-4 z-10">
+                <a asp-controller="Contact" asp-action="Index" class="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary hover:bg-blue-600 transition-all text-white text-base font-bold leading-normal tracking-[0.015em] shadow-lg">
+                    <span class="truncate">Learn More</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Profile -->
+<section class="w-full bg-white dark:bg-background-dark">
+    <div class="max-w-[960px] mx-auto px-4 py-6">
+        <div class="flex flex-col md:flex-row items-stretch justify-between gap-8 rounded-xl bg-white dark:bg-[#1e2732] p-6 md:p-8 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-transparent dark:border-[#2a3441]">
+            <div class="flex flex-1 flex-col justify-center gap-6">
+                <div class="flex flex-col gap-3">
+                    <span class="text-primary text-xs font-bold uppercase tracking-wider">Company Profile</span>
+                    <h3 class="text-[#111418] dark:text-white text-2xl font-bold leading-tight">Our Story</h3>
+                    <p class="text-[#637588] dark:text-gray-300 text-base font-normal leading-relaxed">
+                        Founded over 20 years ago, we have grown from a small consultancy to a global leader in industry standards. We pride ourselves on integrity, scale, and a commitment to excellence in every region we operate. Our journey is defined by the partnerships we've built and the innovations we've pioneered.
+                    </p>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 min-h-[280px] bg-center bg-no-repeat bg-cover rounded-lg flex-1 shadow-inner" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxqoJ3RKVTpmcZHwJo26Nv1BILerI06TT7Jm46fGq-N7yIMMr_sb_os9Fk84Q_Yi7zOPgYfYwWk7_5iwY2092KX41ri-okdTd1iqjnOlkSTfPqVAaEHbHJGctuZkCW_r-DR2ugwt6OZ9gGEAIfP2fgTSMNimmkqSmNgdECNpGf-u0xWBobUBMrE7f_mdk9nsE-xT16dzKieW_VziQfQ5vvYKdrM5OooXr1FqkwH_wmM9dhAFLurCxG97C0sCWIY73le_OObBk06rw");'></div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="w-full bg-white dark:bg-background-dark">
+    <div class="max-w-[960px] mx-auto px-4 py-12">
+        <div class="flex flex-col gap-10">
+            <div class="flex flex-col gap-2 text-center md:text-left">
+                <h2 class="text-[#111418] dark:text-white tracking-tight text-3xl font-bold leading-tight">Mission &amp; Vision</h2>
+                <p class="text-[#637588] dark:text-gray-400 text-base font-normal leading-normal max-w-[720px]">
+                    Driven by a commitment to define the future of our industry through unwavering values.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                @{
+                    var mvItems = new[] {
+                        ("visibility", "Vision", "To define the future of industry standards by pioneering sustainable and scalable technologies."),
+                        ("track_changes", "Mission", "Delivering excellence in every project through rigorous planning and flawless execution."),
+                        ("handshake", "Values", "Integrity, Innovation, Inclusion. We believe in building relationships based on trust.")
+                    };
+                }
+                @foreach (var (icon, title, desc) in mvItems)
+                {
+                    <div class="flex flex-col gap-4 rounded-xl border border-[#dce0e5] dark:border-[#2a3441] bg-white dark:bg-[#1e2732] p-6 hover:shadow-lg transition-shadow duration-300">
+                        <div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2">
+                            <span class="material-symbols-outlined text-[28px]">@icon</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <h3 class="text-[#111418] dark:text-white text-lg font-bold leading-tight">@title</h3>
+                            <p class="text-[#637588] dark:text-gray-300 text-sm font-normal leading-relaxed">@desc</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="w-full bg-white dark:bg-background-dark">
+    <div class="max-w-[960px] mx-auto px-4 pb-16">
+        <div class="flex flex-col gap-8">
+            <div class="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2a3441] pb-4">
+                <h2 class="text-[#111418] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Leadership</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                @{
+                    var teamMembers = new[] {
+                        ("Sarah Jenkins", "CEO & Founder", "https://lh3.googleusercontent.com/aida-public/AB6AXuAhhoExFHBEywq3zTZMy7nrZ2ZQRtZOWJfZ3yab_vp2Zw8fYS0KWu__91RuXwd9dAu4C7Iayv6V4M62T2twFBdcp7JhMuvBLcVwTnpLcRBK2vpHJD4tbutJLJIN_VQPD67ZeZNaG6KotKuQhJQ2Vt2FpXHjE-zMm6xNURoXU7ZvrAdDl-h6cU5MxSoRq53e3VD9CBYf5ZF_9r26XuzJTVfQ-lVf1AHzAs8OIH3mCQjHYdOyDjR5IEniSgBzrINuiVHcVI9j9cX-rPM"),
+                        ("David Chen", "Chief Technology Officer", "https://lh3.googleusercontent.com/aida-public/AB6AXuAIwE7pzBcd3s1NkHZA3c852ASiwCY2srVN3MfgoT0-cPlz1t9KRBCm4Gb8fluYSldKV1Ef-NhNrbgNOIBQ4qJPkN9lXZ_N-CP5_S5xXFu-tznstWWx6Ef_D7xuXQW_o-XvHb9GfJ5QM6WlEMpYJTUSxJrnLBZ6MkeREFSx4wEgVyKnSxaDLLRph9CHt8YlZYlGcW3Zq98YExHH92zNJ-rjzPZP8ze3Gqi_GgU2yjVdTz7_UG17CDQIF1jjqbF-3JhwRtz-11xftM0"),
+                        ("Emily Rodriguez", "Chief Financial Officer", "https://lh3.googleusercontent.com/aida-public/AB6AXuCl2L0TTNQp7EE6pCVcp0iEeT3zrhjKIJ6FtHCvUVkl1Vk0QO_0roIOy6HQkF_f19WS8GVczED_9KH6MgvK1xMtnEDnU2_PPITN2Wo6dwlWjDV2Nqq2dR5njd0L-niXaV4xDexzr0Csg0MZdT6MfbdHAoKrc7yfOfIiWY1rvfaei4JYxXjeyl3CEj56PO5nZfeKPCDrxPqhBdi0_jSfDfx_xL5043IeJPtd1PDPG9CguSmUJlkqh_PsZhcLO7qaoTOEMzFzFvUYUIY"),
+                        ("Michael Chang", "Chief Operating Officer", "https://lh3.googleusercontent.com/aida-public/AB6AXuCS4IlfBg5mW16eGPPk4nJw3DMCXfiOeIfMrR3Ced_FsvabqixbLzlxKhnq2YbXsOOq_fItTWbx1mlSsvfSOpwdwbNRyRj6Mf9i_QyGK0nHMkjCe9qvWBOH9Ozye59aqmpl9TKRspW46ZF2iB9XXyHVKlbqVt6WYnoaaVdXBqjj4CMXPaPFVwNvlENWuUwasakRIQZdjYr2jfKo3KvswvQilRdvBjC7MqCC68BQp8kTxaPRIGFQpyH8-jt1-qFDt6nCZJu7K-Uqj20")
+                    };
+                }
+                @foreach (var (name, role, img) in teamMembers)
+                {
+                    <div class="flex flex-col gap-3 group">
+                        <div class="w-full aspect-[3/4] rounded-lg bg-gray-200 dark:bg-gray-700 bg-cover bg-center overflow-hidden relative" style='background-image: url("@img");'>
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                        </div>
+                        <div class="flex flex-col">
+                            <p class="text-[#111418] dark:text-white text-base font-bold leading-tight">@name</p>
+                            <p class="text-[#637588] dark:text-gray-400 text-sm font-normal leading-normal">@role</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,98 @@
+@model ProductFormViewModel
+
+<div class="max-w-3xl">
+    <form asp-action="Edit" asp-area="Admin" asp-route-id="@ViewData["EntityId"]" method="post" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Ad</label>
+                <input name="Name" value="@Model.Product?.Name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
+                    <select name="CategoryId" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <option value="">Seçiniz</option>
+                        @foreach (var cat in Model.Categories)
+                        {
+                            <option value="@cat.Id" selected="@(cat.Id == Model.Product?.CategoryId)">@cat.Name</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Fiyat</label>
+                    <input name="Price" type="number" step="0.01" value="@Model.Product?.Price" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Açıklama</label>
+                <textarea name="Description" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">@Model.Product?.Description</textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Kısa Açıklama</label>
+                <input name="DescriptionShort" value="@Model.Product?.DescriptionShort" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Teknik Özellikler</label>
+                <textarea name="Specifications" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">@Model.Product?.Specifications</textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Sıralama</label>
+                    <input name="DisplayOrder" type="number" value="@Model.Product?.DisplayOrder" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Slug</label>
+                    <input name="Slug" value="@Model.Product?.Slug" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Görsel</label>
+                    <select name="ImageId" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <option value="">Seçiniz</option>
+                        @foreach (var f in Model.Files.Where(f => f.ContentType.StartsWith("image/")))
+                        {
+                            <option value="@f.Id" selected="@(f.Id == Model.Product?.ImageId)">@f.FileName</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">PDF</label>
+                    <select name="PdfId" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <option value="">Seçiniz</option>
+                        @foreach (var f in Model.Files.Where(f => f.ContentType == "application/pdf"))
+                        {
+                            <option value="@f.Id" selected="@(f.Id == Model.Product?.PdfId)">@f.FileName</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Etiketler</label>
+                <div class="flex flex-wrap gap-2">
+                    @foreach (var tag in Model.Tags)
+                    {
+                        <label class="inline-flex items-center gap-1 px-3 py-1 bg-gray-100 rounded-full text-sm cursor-pointer hover:bg-blue-50">
+                            <input type="checkbox" name="SelectedTagIds" value="@tag.Id" checked="@Model.SelectedTagIds.Contains(tag.Id)" class="rounded" />
+                            @tag.Name
+                        </label>
+                    }
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Meta Başlık</label>
+                <input name="MetaTitle" value="@Model.Product?.MetaTitle" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Meta Açıklama</label>
+                <textarea name="MetaDescription" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">@Model.Product?.MetaDescription</textarea>
+            </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 text-sm font-medium">
+                <i class="fas fa-save mr-2"></i>Güncelle
+            </button>
+            <a href="/admin/productmanagement" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 text-sm">İptal</a>
+        </div>
+    </form>
+</div>

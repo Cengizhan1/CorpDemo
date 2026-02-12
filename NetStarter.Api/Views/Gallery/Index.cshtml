@@ -1,0 +1,100 @@
+@model GalleryViewModel
+
+@section Styles {
+    <style>
+        .masonry-grid { column-count: 1; column-gap: 1.5rem; }
+        @@media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @@media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+    </style>
+}
+
+<div class="flex-grow flex flex-col items-center">
+    <div class="w-full max-w-[1200px] px-4 md:px-10 py-8 md:py-12">
+        <!-- Hero Section -->
+        <div class="flex flex-col gap-6 items-center justify-center p-4 text-center mb-8">
+            <div class="flex flex-col gap-3 max-w-[720px]">
+                <h1 class="text-[#111418] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-5xl">
+                    Our World
+                </h1>
+                <p class="text-[#637588] dark:text-gray-400 text-lg font-normal leading-relaxed">
+                    Exploring the spaces, people, and moments that define our innovative culture. A visual journey through our global footprint.
+                </p>
+            </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex justify-center mb-10">
+            <div class="flex gap-2 p-1 flex-wrap justify-center bg-white dark:bg-[#1e2a36] rounded-xl shadow-sm border border-[#e5e7eb] dark:border-[#2a3441]">
+                <a asp-action="Index" class="flex h-9 items-center justify-center gap-x-2 rounded-lg @(Model.SelectedTagId == null ? "bg-primary" : "bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800") px-5 transition-all">
+                    <p class="@(Model.SelectedTagId == null ? "text-white" : "text-[#637588] dark:text-gray-300") text-sm font-medium leading-normal">All</p>
+                </a>
+                @foreach (var tag in Model.Tags)
+                {
+                    <a asp-action="Index" asp-route-tagId="@tag.Id" class="flex h-9 items-center justify-center gap-x-2 rounded-lg @(Model.SelectedTagId == tag.Id ? "bg-primary" : "bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800") px-5 transition-all">
+                        <p class="@(Model.SelectedTagId == tag.Id ? "text-white" : "text-[#637588] dark:text-gray-300") text-sm font-medium leading-normal">@tag.Name</p>
+                    </a>
+                }
+            </div>
+        </div>
+
+        <!-- Masonry Gallery Grid -->
+        <div class="masonry-grid px-4">
+            @if (Model.Items.Items.Any())
+            {
+                @foreach (var item in Model.Items.Items)
+                {
+                    <div class="masonry-item group relative cursor-pointer overflow-hidden rounded-xl bg-white dark:bg-[#1e2a36] shadow-sm hover:shadow-lg transition-all duration-300">
+                        <div class="relative w-full aspect-[4/3] overflow-hidden">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                 style='background-image: url("@(item.Image?.PublicUrl ?? "https://lh3.googleusercontent.com/aida-public/AB6AXuCqNfys4gYitoTd3nxHrkS_o9X8m_gPki4qxF_WbByDlCK_Y8pSjCxr7t3H5eiZeORm3YL8EGdfhZGzcEZzDja97JQ0ki5n2ptlNTRQAcY3SLOiuCDWiVgRpH7GA13I53d8zbfO2pbaKR3xbqOzBD29RkStxOo71Ne58N3SPcsmeUBEC8lNqMuGvyEJaU9zMplfdzTpfdxJY20fRrFYuoL1TRC3ePIlcD44oxRZq-KV0rpKtLTzsjdOseP7It-frabrrZqvLiC0S9g")");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute bottom-0 left-0 p-5 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                                <p class="text-white text-lg font-bold">@item.Name</p>
+                                @if (!string.IsNullOrEmpty(item.DescriptionShort))
+                                {
+                                    <p class="text-gray-200 text-sm">@item.DescriptionShort</p>
+                                }
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-md p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <span class="material-symbols-outlined text-white">open_in_full</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-12">
+                    <p class="text-[#637588] dark:text-gray-400 text-lg">Henuz galeri ogesi bulunmamaktadir.</p>
+                </div>
+            }
+        </div>
+
+        @if (Model.Items.TotalPages > 1 && Model.SelectedTagId == null)
+        {
+            <div class="flex justify-center mt-8 mb-12">
+                <nav class="flex items-center gap-2">
+                    @if (Model.Items.HasPrevious)
+                    {
+                        <a asp-action="Index" asp-route-page="@(Model.Items.Page - 1)" class="flex items-center justify-center size-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-[#637588]">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </a>
+                    }
+                    @for (int i = 1; i <= Model.Items.TotalPages; i++)
+                    {
+                        <a asp-action="Index" asp-route-page="@i" class="flex items-center justify-center size-10 rounded-lg @(i == Model.Items.Page ? "bg-primary text-white font-bold shadow-sm" : "hover:bg-gray-100 dark:hover:bg-gray-800 text-[#637588] font-medium") text-sm transition-colors">
+                            @i
+                        </a>
+                    }
+                    @if (Model.Items.HasNext)
+                    {
+                        <a asp-action="Index" asp-route-page="@(Model.Items.Page + 1)" class="flex items-center justify-center size-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-[#637588]">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </a>
+                    }
+                </nav>
+            </div>
+        }
+    </div>
+</div>

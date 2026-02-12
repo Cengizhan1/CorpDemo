@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us - Corporate</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e2936",
+                        "text-main": "#111418",
+                        "text-secondary": "#637588",
+                        "border-color": "#dce0e5",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased min-h-screen flex flex-col">
+<!-- Navigation -->
+<div class="bg-surface-light dark:bg-surface-dark border-b border-border-color sticky top-0 z-50">
+<div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+<header class="flex items-center justify-between h-16">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">corporate_fare</span>
+</div>
+<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Acme Corp</h2>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-text-main dark:text-gray-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Home</a>
+<a class="text-text-main dark:text-gray-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">About</a>
+<a class="text-text-main dark:text-gray-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Services</a>
+<a class="text-primary text-sm font-bold transition-colors" href="#">Contact</a>
+</nav>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-colors">
+                        Client Login
+                    </button>
+</div>
+<div class="md:hidden text-text-main dark:text-white">
+<span class="material-symbols-outlined cursor-pointer">menu</span>
+</div>
+</header>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+<div class="w-full max-w-[1280px] flex flex-col gap-10">
+<!-- Page Header -->
+<div class="flex flex-col gap-4 text-center max-w-3xl mx-auto">
+<h1 class="text-text-main dark:text-white text-4xl sm:text-5xl font-black tracking-tight">
+                    Get in Touch
+                </h1>
+<p class="text-text-secondary dark:text-gray-400 text-lg font-normal leading-relaxed">
+                    Have an inquiry or some feedback for us? Fill out the form below to contact our team. We are here to help you grow your business.
+                </p>
+</div>
+<!-- Content Split -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-color overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-2">
+<!-- Left Side: Form -->
+<div class="p-8 sm:p-12 lg:p-16 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-border-color">
+<div class="mb-8">
+<h3 class="text-2xl font-bold text-text-main dark:text-white mb-2">Send us a message</h3>
+<p class="text-text-secondary dark:text-gray-400">We'll get back to you within 24 hours.</p>
+</div>
+<form class="flex flex-col gap-6">
+<!-- Name & Email Row -->
+<div class="flex flex-col sm:flex-row gap-5">
+<label class="flex flex-col flex-1 gap-2">
+<span class="text-text-main dark:text-gray-200 text-sm font-medium">Full Name</span>
+<input class="w-full h-12 px-4 rounded-lg border border-border-color bg-white dark:bg-gray-800 text-text-main dark:text-white placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="John Doe" type="text"/>
+</label>
+<label class="flex flex-col flex-1 gap-2">
+<span class="text-text-main dark:text-gray-200 text-sm font-medium">Email Address</span>
+<input class="w-full h-12 px-4 rounded-lg border border-border-color bg-white dark:bg-gray-800 text-text-main dark:text-white placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="john@company.com" type="email"/>
+</label>
+</div>
+<!-- Subject -->
+<label class="flex flex-col gap-2">
+<span class="text-text-main dark:text-gray-200 text-sm font-medium">Subject</span>
+<div class="relative">
+<select class="w-full h-12 px-4 rounded-lg border border-border-color bg-white dark:bg-gray-800 text-text-main dark:text-white focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Select a topic</option>
+<option value="sales">Sales Inquiry</option>
+<option value="support">Technical Support</option>
+<option value="partnerships">Partnerships</option>
+<option value="other">Other</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-text-secondary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</label>
+<!-- Message -->
+<label class="flex flex-col gap-2">
+<span class="text-text-main dark:text-gray-200 text-sm font-medium">Message</span>
+<textarea class="w-full min-h-[160px] p-4 rounded-lg border border-border-color bg-white dark:bg-gray-800 text-text-main dark:text-white placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none resize-y" placeholder="Tell us more about your inquiry..."></textarea>
+</label>
+<button class="mt-2 h-12 bg-primary hover:bg-blue-600 text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2" type="button">
+<span>Send Message</span>
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</form>
+</div>
+<!-- Right Side: Info & Map -->
+<div class="bg-gray-50 dark:bg-[#16202a] flex flex-col">
+<!-- Contact Details -->
+<div class="p-8 sm:p-12 lg:p-16 flex flex-col gap-8 flex-1">
+<div>
+<h3 class="text-xl font-bold text-text-main dark:text-white mb-6">Contact Information</h3>
+<div class="flex flex-col gap-6">
+<!-- Address -->
+<div class="flex items-start gap-4 group">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white">Headquarters</span>
+<span class="text-text-secondary dark:text-gray-400 mt-1">123 Corporate Blvd, Suite 100<br/>New York, NY 10012, United States</span>
+</div>
+</div>
+<!-- Phone -->
+<div class="flex items-start gap-4 group">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white">Phone</span>
+<a class="text-text-secondary dark:text-gray-400 mt-1 hover:text-primary transition-colors" href="tel:+15551234567">+1 (555) 123-4567</a>
+<span class="text-xs text-text-secondary/70 mt-0.5">Mon-Fri, 9am - 6pm EST</span>
+</div>
+</div>
+<!-- Email -->
+<div class="flex items-start gap-4 group">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white">Email</span>
+<a class="text-text-secondary dark:text-gray-400 mt-1 hover:text-primary transition-colors" href="mailto:support@acmecorp.com">support@acmecorp.com</a>
+<a class="text-text-secondary dark:text-gray-400 mt-0.5 hover:text-primary transition-colors" href="mailto:sales@acmecorp.com">sales@acmecorp.com</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Placeholder -->
+<div class="relative w-full h-64 lg:h-80 bg-gray-200 dark:bg-gray-700">
+<img alt="Map view of New York City showing office location" class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500" data-alt="Map view of New York City showing office location" data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeTWl8n8jMV7gDVhH0nqfvSD8wX8beTfGVUO7NuxKbnzZhUT9t_P5GpCFUdfvYmkVJWYUiYa4ZDc_d8cIgmo5BxNx6cjPCYP-2280_PgRWkg9MjhOQVqNxpolT-dszSRr53atbPpYNA1DREy4jpZwvZ-7BnvP6kXhtz-J4qrmhWyLBIGXl66YETBHSN3dmtouDI0hGaDnZL2yB8iB_uEZn1KEPk5EP1bUXwK2OdjaLoFATbUUFqzpNT9hWWD9h15UTgPL0MEDgDk8"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="bg-primary text-white p-3 rounded-full shadow-lg transform -translate-y-4">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="bg-surface-light dark:bg-surface-dark border-t border-border-color py-8">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<p class="text-text-secondary text-sm">© 2023 Acme Corp. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

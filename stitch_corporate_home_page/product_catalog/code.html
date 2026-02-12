@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Catalog - Acme Corp</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                        "text-main": "#111418",
+                        "text-secondary": "#637588",
+                        "border-color": "#e5e7eb",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-border-color bg-white px-10 py-3 sticky top-0 z-50 shadow-sm dark:bg-gray-900 dark:border-gray-800">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-text-main dark:text-white">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined !text-[32px]">hexagon</span>
+</div>
+<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Acme Corp</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden md:flex">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full ring-1 ring-border-color dark:ring-gray-700 focus-within:ring-2 focus-within:ring-primary transition-shadow">
+<div class="text-text-secondary flex border-none bg-transparent items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-main dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search products..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<div class="hidden lg:flex items-center gap-9">
+<a class="text-text-main dark:text-gray-200 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Products</a>
+<a class="text-text-main dark:text-gray-200 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Solutions</a>
+<a class="text-text-main dark:text-gray-200 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Support</a>
+<a class="text-text-main dark:text-gray-200 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Contact</a>
+</div>
+<div class="flex gap-2 items-center">
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-text-main dark:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-text-main dark:text-white transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-offset-2 ring-primary/20 ml-2" data-alt="User profile avatar showing a professional smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9Aq4FhO8ElFSAygJhkZifz3ZCF17xmsE6uvVZ2iNrouRn4gUyrYqN_cYtCdpkHP-SfVhZALyUn4cy8Lv3rHZo788ph5uMtdQm7m2zfXbo0NlF-7eO_hreMHAr86tDfEFCwA6Eh93V31ddEEax5rFHyiTAk00wiAt6iMv-3iswc7G6mzbP35wZJ6chftUmvQrWRRdhWj2Jbk5Rqk96jAJoEnLDspkFW0WUPKT7j1Up0U26NsQ725x7tPs7mb6Cw9Gs4DjfJxwO1h4");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<div class="flex-1 flex flex-col md:flex-row max-w-[1440px] mx-auto w-full px-4 md:px-8 py-8 gap-8">
+<!-- Sidebar Navigation & Filters -->
+<aside class="w-full md:w-64 lg:w-72 flex-shrink-0 flex flex-col gap-6">
+<!-- Mobile Search (Visible only on small screens) -->
+<div class="md:hidden">
+<label class="flex flex-col w-full h-10">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full ring-1 ring-border-color bg-white dark:bg-gray-800">
+<div class="text-text-secondary flex border-none bg-transparent items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none rounded-lg text-text-main dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-text-secondary px-4 pl-2 text-sm" placeholder="Search..."/>
+</div>
+</label>
+</div>
+<!-- Categories -->
+<div class="flex flex-col bg-white dark:bg-gray-900 rounded-xl p-5 shadow-sm border border-border-color dark:border-gray-800">
+<div class="flex flex-col gap-4">
+<div class="flex flex-col">
+<h3 class="text-text-main dark:text-white text-base font-bold leading-normal">Categories</h3>
+<p class="text-text-secondary text-xs font-normal leading-normal">Refine by type</p>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined fill-1">dns</span>
+<span class="text-sm font-semibold">Hardware</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-text-main dark:text-gray-300 transition-colors" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-sm font-medium">Software Solutions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-text-main dark:text-gray-300 transition-colors" href="#">
+<span class="material-symbols-outlined">headphones</span>
+<span class="text-sm font-medium">Accessories</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-text-main dark:text-gray-300 transition-colors" href="#">
+<span class="material-symbols-outlined">cloud</span>
+<span class="text-sm font-medium">Cloud Infrastructure</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Filters Accordion -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-text-main dark:text-white text-sm font-bold uppercase tracking-wider">Filters</h3>
+<button class="text-primary text-xs font-medium hover:underline">Reset all</button>
+</div>
+<details class="group bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden" open="">
+<summary class="flex cursor-pointer items-center justify-between px-5 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors select-none">
+<span class="text-text-main dark:text-white text-sm font-medium">Industry Sector</span>
+<span class="material-symbols-outlined text-text-secondary transition-transform duration-200 group-open:-rotate-180 text-[20px]">expand_more</span>
+</summary>
+<div class="px-5 pb-4 pt-1 flex flex-col gap-2">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="form-checkbox h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-text-secondary">Healthcare</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="form-checkbox h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-text-secondary">Finance</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="form-checkbox h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-text-secondary">Retail</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="form-checkbox h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-text-secondary">Manufacturing</span>
+</label>
+</div>
+</details>
+<details class="group bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden">
+<summary class="flex cursor-pointer items-center justify-between px-5 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors select-none">
+<span class="text-text-main dark:text-white text-sm font-medium">Availability</span>
+<span class="material-symbols-outlined text-text-secondary transition-transform duration-200 group-open:-rotate-180 text-[20px]">expand_more</span>
+</summary>
+<div class="px-5 pb-4 pt-1 flex flex-col gap-2">
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="form-checkbox h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-text-secondary">In Stock</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="form-checkbox h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-text-secondary">Pre-order</span>
+</label>
+</div>
+</details>
+<details class="group bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden">
+<summary class="flex cursor-pointer items-center justify-between px-5 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors select-none">
+<span class="text-text-main dark:text-white text-sm font-medium">Price Range</span>
+<span class="material-symbols-outlined text-text-secondary transition-transform duration-200 group-open:-rotate-180 text-[20px]">expand_more</span>
+</summary>
+<div class="px-5 pb-4 pt-1 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<input class="w-full rounded-lg border-border-color bg-gray-50 dark:bg-gray-800 dark:border-gray-700 text-sm px-2 py-1" placeholder="Min" type="number"/>
+<span class="text-text-secondary">-</span>
+<input class="w-full rounded-lg border-border-color bg-gray-50 dark:bg-gray-800 dark:border-gray-700 text-sm px-2 py-1" placeholder="Max" type="number"/>
+</div>
+</div>
+</details>
+</div>
+</aside>
+<!-- Product Grid Section -->
+<main class="flex-1 flex flex-col">
+<!-- Page Header -->
+<div class="flex flex-col gap-2 pb-6">
+<h1 class="text-text-main dark:text-white tracking-tight text-[32px] font-bold leading-tight">Product Catalog</h1>
+<p class="text-text-secondary text-base font-normal leading-normal max-w-3xl">
+                    Explore our comprehensive range of enterprise-grade equipment designed for scalability, security, and peak performance.
+                </p>
+</div>
+<!-- Sort & Count Bar -->
+<div class="flex items-center justify-between pb-6">
+<p class="text-sm font-medium text-text-secondary"><span class="text-text-main dark:text-white font-bold">124</span> products found</p>
+<div class="flex items-center gap-2">
+<span class="text-sm text-text-secondary hidden sm:inline">Sort by:</span>
+<select class="form-select text-sm py-1.5 pl-3 pr-8 rounded-lg border-border-color bg-white dark:bg-gray-900 dark:border-gray-700 text-text-main dark:text-white focus:border-primary focus:ring-primary">
+<option>Most Relevant</option>
+<option>Newest Arrivals</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+</select>
+</div>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
+<!-- Product Card 1 -->
+<div class="group flex flex-col bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Server rack with blue led lights in a dark room" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqcsmy3omLSntCdcWkMATO4sf3YPFgJHFUKYS0JQ3VQ3PD_WS6EfkE6wbCRwlIFJewUFXESMdl3Pq9ZQFdvajCszdx01OSFnNBGG6OUA-6MmTMhnhhxkxrYP8g9E7QzK8pkNB85ZSDXgKCkIcH7okYVKGdUxRO7WtqNFbj1ZtFnbqLCEIIm3oUPynCGPWynrP8XoLjxYkJaFQS_D_5fGvl40Ir82OTSpicNVeCXH51S2xd9RGR8XQFgL-_OVd1d5pBsRbvoMcMGJU");'>
+</div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-text-main dark:text-white shadow-sm">
+                            New Arrival
+                        </div>
+</div>
+<div class="flex flex-col flex-1 p-5 gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-main dark:text-white leading-tight group-hover:text-primary transition-colors">Enterprise Server X1</h3>
+<span class="text-sm font-semibold text-text-secondary">$4,299</span>
+</div>
+<p class="text-sm text-text-secondary line-clamp-2 leading-relaxed">
+                            High-performance computing unit designed for large-scale data processing and AI workloads. Features dual redundant power supplies.
+                        </p>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-white font-semibold py-2.5 px-4 transition-all duration-200">
+<span class="text-sm">View Details</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group flex flex-col bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Modern desktop workstation setup with multiple monitors" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvw0NyKy1rOqco7WVPweeqZdOIPwb4B7xmnKJmUbZ4_VS4IT6t9ns7NR247yjqkHAQkQCDb_PKa5jDjsUQfxv2_hMn05pS2MKSKTE2ORnFn1Yi3BSDW6Yf4vCOVbuhYa86VBiW-6GAwuBHl04CpOXJX2yyyL7qtpoii2HG_vS3rDi30Xj020Xyt6aBcw6L64jQF2qmDDORC-gYtheZQozYOMpCtI0xSJNT-0H21hTKFu6yqKq6DmAylS01S_-ZE4CjQt1mSSLCC4Y");'>
+</div>
+</div>
+<div class="flex flex-col flex-1 p-5 gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-main dark:text-white leading-tight group-hover:text-primary transition-colors">Office Workstation Pro</h3>
+<span class="text-sm font-semibold text-text-secondary">$1,850</span>
+</div>
+<p class="text-sm text-text-secondary line-clamp-2 leading-relaxed">
+                            Ergonomic design meets raw processing power. The ideal solution for creative professionals and engineers.
+                        </p>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-white font-semibold py-2.5 px-4 transition-all duration-200">
+<span class="text-sm">View Details</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group flex flex-col bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Close up of a computer motherboard with glowing components" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAMEGEiQbmYJg9swomPlITzyZfBiokMSol6_vMfs3Sp5DxFJ_tQR3drjfqBn5U2lU3MS0GHsfSuYnxPitLUQvJbkorLND2fR6dKdIGuXRFVZoI-IsX8v2kflnJ4OUzqek93dhXPPu9kGJye8mf_YkM8e5m1INPrIL9yjU7aawE4a_vM_5XsAao__-1x89Wrxk4PIK23cSD9hRyjncvQbrjaF-7ENhdNwpRPoQGVcVPvnPfDg98EkQFoiaFBs20yv611HijbPdYqC-s");'>
+</div>
+</div>
+<div class="flex flex-col flex-1 p-5 gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-main dark:text-white leading-tight group-hover:text-primary transition-colors">Quantum Chipset S4</h3>
+<span class="text-sm font-semibold text-text-secondary">$899</span>
+</div>
+<p class="text-sm text-text-secondary line-clamp-2 leading-relaxed">
+                            Next-generation semiconductor technology for ultra-low latency applications. Optimized for IoT devices.
+                        </p>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-white font-semibold py-2.5 px-4 transition-all duration-200">
+<span class="text-sm">View Details</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group flex flex-col bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Abstract visualization of cloud data network" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6T2AZsAZIM1EH46kuwg49ZSpKIzxP_l1ZJecvTYkwnMxlTHVCu8cma2SNNVpHjYa7Ff_h72zDKZaV5bc-2d3Tz63VrimvwvpNOI7vh_d4-6wqMzE2QJ80KCWUw2OPvXfode6g28E662B-RCYUVG-6L4hvnCPTIelN0BJBe-5Ugj-oCj4NUYaHKNtoVfI1X-mu0VpgpGe7biVJ7t-Sb3NphCa5w-bz6Z9fZH45y-SM178VvRZHBGur16tjahJhP_f-PUfLSojqxbo");'>
+</div>
+<div class="absolute top-3 right-3 bg-primary/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-white shadow-sm">
+                            Best Seller
+                        </div>
+</div>
+<div class="flex flex-col flex-1 p-5 gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-main dark:text-white leading-tight group-hover:text-primary transition-colors">Cloud Connect Hub</h3>
+<span class="text-sm font-semibold text-text-secondary">$349/mo</span>
+</div>
+<p class="text-sm text-text-secondary line-clamp-2 leading-relaxed">
+                            Seamlessly integrate your on-premise infrastructure with major cloud providers. Secure, fast, and reliable.
+                        </p>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-white font-semibold py-2.5 px-4 transition-all duration-200">
+<span class="text-sm">View Details</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group flex flex-col bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Sleek black VR headset on a white background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDuGZyMQ50O5zOUWC8IZ5828719jzNeDMePzK2eY59HjBAXzQcNBaQWNifte9st7ZdlPCH4bMDw-bPnEzBldRM60y8WoaHwjUGpqJkPPQ7vxteBRDL_KZuIbFMgYjqySYaQnm3MfrM1p07dn2kQwdKp_IMsU0gBhAWLgPcd4cma5LZwQBwo2MCgFHSomG25Dr2fDs1lZP4qVc9lD1cagudEM1A1Kl-eNg2iKz1pDNKIDNbBXTPwPFAxoPIkJEUypAktiva7YK_vmyQ");'>
+</div>
+</div>
+<div class="flex flex-col flex-1 p-5 gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-main dark:text-white leading-tight group-hover:text-primary transition-colors">Vision Pro Headset</h3>
+<span class="text-sm font-semibold text-text-secondary">$2,199</span>
+</div>
+<p class="text-sm text-text-secondary line-clamp-2 leading-relaxed">
+                            Immersive VR experience for industrial training and simulation. High resolution displays and comfort fit.
+                        </p>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-white font-semibold py-2.5 px-4 transition-all duration-200">
+<span class="text-sm">View Details</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group flex flex-col bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Industrial robotic arm working on a production line" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAarg7C_vi6HmlDT_UOpunbuF6YxBAgl7wyc9mYXEeDOYDTl6n_reN246Br06r7PpugBtOx4v24pgE620-g07fziAXcTi38ZlypXzMTgS3B7XMFEvQw1kXLT6efZKT81HlZSUavMfx_rtvQw_V0yIgXRYcj9251LX9A_F0ec_5nVCfujmxMNe4Fta8DPRrdUSKXE13Br2tcjmjDdEXHkpL7_8_Drxeq5WyhSO49mb9TchqxdK7DH2J3Xzff2IKPXpRTvwWRblQiEWk");'>
+</div>
+</div>
+<div class="flex flex-col flex-1 p-5 gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-main dark:text-white leading-tight group-hover:text-primary transition-colors">Auto-Arm Delta</h3>
+<span class="text-sm font-semibold text-text-secondary">$15,000</span>
+</div>
+<p class="text-sm text-text-secondary line-clamp-2 leading-relaxed">
+                            Precision robotic arm for automated assembly lines. Increases efficiency and reduces margin of error.
+                        </p>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-white font-semibold py-2.5 px-4 transition-all duration-200">
+<span class="text-sm">View Details</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center mt-12 mb-8">
+<nav aria-label="Pagination" class="flex items-center gap-2">
+<button class="flex items-center justify-center size-10 rounded-lg border border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-text-secondary disabled:opacity-50">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-primary text-white font-bold text-sm shadow-sm">
+                        1
+                    </button>
+<button class="flex items-center justify-center size-10 rounded-lg border border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-text-secondary font-medium text-sm transition-colors">
+                        2
+                    </button>
+<button class="flex items-center justify-center size-10 rounded-lg border border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-text-secondary font-medium text-sm transition-colors">
+                        3
+                    </button>
+<span class="text-text-secondary px-2">...</span>
+<button class="flex items-center justify-center size-10 rounded-lg border border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-text-secondary font-medium text-sm transition-colors">
+                        12
+                    </button>
+<button class="flex items-center justify-center size-10 rounded-lg border border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-text-secondary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</main>
+</div>
+</body></html>

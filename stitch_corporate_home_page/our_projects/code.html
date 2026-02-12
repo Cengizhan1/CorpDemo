@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Projects - Construct Corp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white font-display overflow-x-hidden transition-colors duration-300">
+<!-- Header / Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e7eb] dark:border-b-gray-800 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-[#111418] dark:text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_543)">
+<path d="M42.1739 20.1739L27.8261 5.82609C29.1366 7.13663 28.3989 10.1876 26.2002 13.7654C24.8538 15.9564 22.9595 18.3449 20.6522 20.6522C18.3449 22.9595 15.9564 24.8538 13.7654 26.2002C10.1876 28.3989 7.13663 29.1366 5.82609 27.8261L20.1739 42.1739C21.4845 43.4845 24.5355 42.7467 28.1133 40.548C30.3042 39.2016 32.6927 37.3073 35 35C37.3073 32.6927 39.2016 30.3042 40.548 28.1133C42.7467 24.5355 43.4845 21.4845 42.1739 20.1739Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M7.24189 26.4066C7.31369 26.4411 7.64204 26.5637 8.52504 26.3738C9.59462 26.1438 11.0343 25.5311 12.7183 24.4963C14.7583 23.2426 17.0256 21.4503 19.238 19.238C21.4503 17.0256 23.2426 14.7583 24.4963 12.7183C25.5311 11.0343 26.1438 9.59463 26.3738 8.52504C26.5637 7.64204 26.4411 7.31369 26.4066 7.24189C26.345 7.21246 26.143 7.14535 25.6664 7.1918C24.9745 7.25925 23.9954 7.5498 22.7699 8.14278C20.3369 9.32007 17.3369 11.4915 14.4142 14.4142C11.4915 17.3369 9.32007 20.3369 8.14278 22.7699C7.5498 23.9954 7.25925 24.9745 7.1918 25.6664C7.14534 26.143 7.21246 26.345 7.24189 26.4066ZM29.9001 10.7285C29.4519 12.0322 28.7617 13.4172 27.9042 14.8126C26.465 17.1544 24.4686 19.6641 22.0664 22.0664C19.6641 24.4686 17.1544 26.465 14.8126 27.9042C13.4172 28.7617 12.0322 29.4519 10.7285 29.9001L21.5754 40.747C21.6001 40.7606 21.8995 40.931 22.8729 40.7217C23.9424 40.4916 25.3821 39.879 27.0661 38.8441C29.1062 37.5904 31.3734 35.7982 33.5858 33.5858C35.7982 31.3734 37.5904 29.1062 38.8441 27.0661C39.879 25.3821 40.4916 23.9425 40.7216 22.8729C40.931 21.8995 40.7606 21.6001 40.747 21.5754L29.9001 10.7285ZM29.2403 4.41187L43.5881 18.7597C44.9757 20.1473 44.9743 22.1235 44.6322 23.7139C44.2714 25.3919 43.4158 27.2666 42.252 29.1604C40.8128 31.5022 38.8165 34.012 36.4142 36.4142C34.012 38.8165 31.5022 40.8128 29.1604 42.252C27.2666 43.4158 25.3919 44.2714 23.7139 44.6322C22.1235 44.9743 20.1473 44.9757 18.7597 43.5881L4.41187 29.2403C3.29027 28.1187 3.08209 26.5973 3.21067 25.2783C3.34099 23.9415 3.8369 22.4852 4.54214 21.0277C5.96129 18.0948 8.43335 14.7382 11.5858 11.5858C14.7382 8.43335 18.0948 5.9613 21.0277 4.54214C22.4852 3.8369 23.9415 3.34099 25.2783 3.21067C26.5973 3.08209 28.1187 3.29028 29.2403 4.41187Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_543"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Construct Corp</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9">
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-primary text-sm font-medium leading-normal" href="#">Projects</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">News</a>
+</nav>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Contact Us</span>
+</button>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined cursor-pointer text-[#111418] dark:text-white">menu</span>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center">
+<div class="w-full max-w-[1200px] px-4 md:px-10 py-8 md:py-12">
+<!-- Hero Heading -->
+<div class="flex flex-col gap-4 mb-10 text-center md:text-left">
+<h1 class="text-[#111418] dark:text-white text-4xl md:text-5xl font-black leading-tight tracking-[-0.033em]">Our Projects</h1>
+<p class="text-[#637588] dark:text-gray-400 text-lg font-normal leading-relaxed max-w-2xl">
+                    Discover how we are building the future through sustainable and innovative infrastructure. From commercial skyscrapers to public sector parks, our portfolio speaks for itself.
+                </p>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap gap-3 mb-12 border-b border-[#e5e7eb] dark:border-gray-800 pb-6">
+<button class="flex h-9 items-center justify-center rounded-full bg-primary text-white px-5 transition-all shadow-sm shadow-primary/30">
+<p class="text-sm font-medium leading-normal">All</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-gray-800 border border-[#e5e7eb] dark:border-gray-700 hover:border-primary/50 hover:bg-primary/5 px-5 transition-all group">
+<p class="text-[#637588] dark:text-gray-300 group-hover:text-primary text-sm font-medium leading-normal">Commercial</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-gray-800 border border-[#e5e7eb] dark:border-gray-700 hover:border-primary/50 hover:bg-primary/5 px-5 transition-all group">
+<p class="text-[#637588] dark:text-gray-300 group-hover:text-primary text-sm font-medium leading-normal">Infrastructure</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-gray-800 border border-[#e5e7eb] dark:border-gray-700 hover:border-primary/50 hover:bg-primary/5 px-5 transition-all group">
+<p class="text-[#637588] dark:text-gray-300 group-hover:text-primary text-sm font-medium leading-normal">Residential</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-gray-800 border border-[#e5e7eb] dark:border-gray-700 hover:border-primary/50 hover:bg-primary/5 px-5 transition-all group">
+<p class="text-[#637588] dark:text-gray-300 group-hover:text-primary text-sm font-medium leading-normal">Industrial</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-gray-800 border border-[#e5e7eb] dark:border-gray-700 hover:border-primary/50 hover:bg-primary/5 px-5 transition-all group">
+<p class="text-[#637588] dark:text-gray-300 group-hover:text-primary text-sm font-medium leading-normal">Public Sector</p>
+</button>
+</div>
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16">
+<!-- Project Item 1 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Low angle view of modern corporate glass skyscraper against blue sky" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCT7etyw01JR64CNva3Em0NyJiy7GOOia0XUItXYR7pb4xmiSdD6r1qt7f67sHy5kA48jzq1kt9TxP8_9Uo6Onlq-JrShYT9YN-D1pxIchJ5C_vQ48ZtwqTz2ezFoP4ZGgLsTBoAVa4mT1UXQTNNIg4fEZHhPRYBVbbc1c7abPDMjgSP1jzvNoNuNqEfsS4eosJtHLlp8ZRiAvuFGm4niUW7f4KG7lHzcdpefJSaHmXLaw0zPbxIGhlXLO5HNvznmwU5kKVMyCScss");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Commercial</span>
+<h3 class="text-white text-xl font-bold leading-tight">Summit Tower</h3>
+<p class="text-gray-300 text-sm mt-1">Client: Apex Corp</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Item 2 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Large suspension bridge structure crossing a wide river at dusk" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDOK2GSXEOFtID4f2XVdodP22D2OvIRflLoCYHS0IWd2dzZ2g2GHUf1r8lPLQZJUy_4AqDTusKFBnjBHB-sfUOQ0jLlvJPrpGiHT1T9hyMt28uCYI4MadvC_g6zRhI0qg9dV8FOK9ORaQN9jT_Qu20WMnSU6OR33t5fgcUxF-AGL5Vl2b7vasYeAov8hTGBs1decNLPjfepqrVqNF6iJl3Y_SDpr8-QWcoNv92y8i7mTJTFvu533vPR5ydrXkqzeCyzOGL9SsKvVPU");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Infrastructure</span>
+<h3 class="text-white text-xl font-bold leading-tight">Bayside Crossing</h3>
+<p class="text-gray-300 text-sm mt-1">Client: City DOT</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Item 3 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Aerial view of extensive solar panel farm in desert landscape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzmfmZXft6T9r7p_hy3_rf9RBtJSo4khAfBRbzCDsGb9qFjUB7OuNvl-AeAB978CrCmUkly5ZZnfeX_JLQp15NMEL2yeXP67vkVsgXMWIgLeHlbR6B5K5fB-bNYnCPKY0xm3Fp1qk5yy_nEOSQlTT4Cj5g22QrS-zEdgpfSXOYMlhzsdz_bpFyusotfZahODzAbiN3yIsfvX65Enw4_Y9pQ1k24XTgTf_WuQ2y6X9_K4zXHfIXD-XivdlB-iU7_4xz7ahE0_Sq5sY");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Industrial</span>
+<h3 class="text-white text-xl font-bold leading-tight">Nevada Solar Array</h3>
+<p class="text-gray-300 text-sm mt-1">Client: GreenEnergy Solutions</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Item 4 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Modern eco-friendly residential complex with green balconies" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyMMiR_VMLb-6tCxivA9pHegbzTJAQGj0-g-gNcTt6B_rFlnaChLHxMDPIokIC_sO8dhXDqcNLXBxXNoC0OeJiiGyITxB0FPBucLGkwQdTD6HrDAn6AUl1n4U5q0El9eM4DGV3OqjtSgdX4HWVul_q4nDBxH2H6mvqyAjZUeLBZ8tu-jOPgaaHXmffr8Dp3Xh1bpiN1cQNVw8TjuMQsEAupjZle5XWBm1c-THKa0ciF-fpIeFYmiNwE4SbpOOkclyK5_0SwRWFDrc");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Residential</span>
+<h3 class="text-white text-xl font-bold leading-tight">Eco-Park Residence</h3>
+<p class="text-gray-300 text-sm mt-1">Client: Horizon Living</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Item 5 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Large industrial warehouse logistics center with trucks loading" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZTenvwEekNQVmQJSP_Srol2RSeIF-5k8XPzLEL67revU76vIEf7LkSSItzKih7AIFQnx2F2zDTUePNLT4Xw5mwrhxQ6qc1Ga7V2jD6Lmr_U6c0-1Z813vlhFotTqYPdHLLHfuXmJJqnAyHgyz6LGXb7a9PHR-yrXBwuDfw-5NMLPmvUfcARA3iUTeDsTdw7iPinwHA8iJVtug4SEfe_jt4qvBRLYHAb-KR1NWLqtX7WjB1BFtlXezeKkHjCT3tXLKvBq_dCFx-2w");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Industrial</span>
+<h3 class="text-white text-xl font-bold leading-tight">Harbor Logistics Center</h3>
+<p class="text-gray-300 text-sm mt-1">Client: Global Freight</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Item 6 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Clean and modern hospital building exterior with glass facade" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfXzsJddLCiZgizqQp9DUdq27P5eepG6hKF2udyQ8FzpRPqN1hc2ETNkWnLYPO9OlfW-tx6M67rq4QkZkXyNVGm3SOrBq8DrFswkoaQTw9kBNVCT9wEcVRct9DyCPecVeaDJ5wioO5JrWa7ttaMz_n9WD6TMWS5Mm4GKdKEULO125VTS0ry81S8ODc9GgE56D2KEKLXiuZ6BLZLiaJIBuLcfOggT_820hEzG3uxtHKA2K15rx0M-NMIvvZaNpEMnkT0W3LtNuOZ8w");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Public Sector</span>
+<h3 class="text-white text-xl font-bold leading-tight">City General Hospital</h3>
+<p class="text-gray-300 text-sm mt-1">Client: HealthFirst Trust</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Item 7 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Minimalist concrete art museum exterior with geometric shapes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVWYmJHm--WFNoYvuZZDifqNYa8KVlTMVqaMTd4m-iemWhZ5Be8faZg1FDEJRbtfgORQRExQOWqToH3vEZrIPWLSt5gPUwwZer7lCOIgy5789S_Mbn2w1hANjNhGG6uF7pWTm3vvwepaXzmQe_OZnqsklFCOQe_GpVAuM58vPQOwJVpqqJ_Cp3-ndyTW-fn7eLXF1Qkf9jD9HMUHJzy71OynoJggWBeyJHuReKivfyFEQ2yU3tv_0ikjJSLjGb-uU9BK_uq0K3R1g");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Public Sector</span>
+<h3 class="text-white text-xl font-bold leading-tight">Modern Art Annex</h3>
+<p class="text-gray-300 text-sm mt-1">Client: National Arts Council</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Item 8 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Interior of a modern open plan office space with large windows" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDDl2hB6rC0dI2REyyycVDDK8_ZpfsF5vAGlEb0JAvd26-XIbAI9gF7RDOqeSam-82EHFBozWAX_5lKJrtsQpX5bxU2qdOvFfq2P5lpijxujRo5zPFvMUsqg7OzG6b7ADmjGxiChuJMihBgI1vPHnOL1EyQT2h-XcX2k7aBEPsHP1QXCRQ5qf13xFBpg5ymESmkIMuAY0q3nNYO32YYbzBKSM8D1Dk6y8KDUxI-SygzBuXit_g5y5k607GyDffG4Hp16wMmcpZhQQs");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Commercial</span>
+<h3 class="text-white text-xl font-bold leading-tight">TechHub Headquarters</h3>
+<p class="text-gray-300 text-sm mt-1">Client: Innovate Systems</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Item 9 -->
+<div class="project-card group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-gray-100 dark:bg-gray-800 shadow-sm">
+<div class="project-image w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out" data-alt="Large curved hydroelectric dam structure holding back water" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDl-vZZ1sNrcft6pT3xk153gzfkt1Kdp6RhO3UDCqg_-5MWLkfXY_6UP4KAcDbB2bTlCzCbHvVY5wZqJ-e05-UVxBgchXuYCeZq87KaPjC0UdwtbBAeuHLZy7LQjXwzQ_i6nNi3TJsNVPcN2K0v2VTVkDl2yhGNC-9vetJKdHMUypKwsFtlidOHlpPzq5WRVy-umHNFlljo0lTdBB3gpKbBT1eLbhUL9VACaMGBio5azsiGptSpud8LAyGog1zSKGszvleFr_XHa8E");'>
+</div>
+<div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-primary font-bold text-xs uppercase tracking-wider mb-1">Infrastructure</span>
+<h3 class="text-white text-xl font-bold leading-tight">Highland Dam Project</h3>
+<p class="text-gray-300 text-sm mt-1">Client: Regional Power Authority</p>
+<div class="mt-4 flex items-center gap-2 text-white text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Button -->
+<div class="flex justify-center mb-16">
+<button class="flex min-w-[160px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-background-light dark:bg-gray-800 text-[#111418] dark:text-white border border-[#e5e7eb] dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-base font-bold leading-normal tracking-[0.015em] gap-2">
+<span class="truncate">Load More Projects</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-background-dark border-t border-[#e5e7eb] dark:border-gray-800 py-16 px-10">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 text-[#111418] dark:text-white mb-2">
+<div class="size-6 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_footer)">
+<path d="M42.1739 20.1739L27.8261 5.82609C29.1366 7.13663 28.3989 10.1876 26.2002 13.7654C24.8538 15.9564 22.9595 18.3449 20.6522 20.6522C18.3449 22.9595 15.9564 24.8538 13.7654 26.2002C10.1876 28.3989 7.13663 29.1366 5.82609 27.8261L20.1739 42.1739C21.4845 43.4845 24.5355 42.7467 28.1133 40.548C30.3042 39.2016 32.6927 37.3073 35 35C37.3073 32.6927 39.2016 30.3042 40.548 28.1133C42.7467 24.5355 43.4845 21.4845 42.1739 20.1739Z" fill="currentColor"></path>
+</g>
+<defs>
+<clippath id="clip0_footer"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h3 class="text-lg font-bold">Construct Corp</h3>
+</div>
+<p class="text-[#637588] dark:text-gray-400 text-sm leading-relaxed">
+                    Building a sustainable future through innovation, integrity, and excellence in construction and infrastructure.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-[#111418] dark:text-white font-bold text-base">Quick Links</h4>
+<div class="flex flex-col gap-2">
+<a class="text-[#637588] dark:text-gray-400 text-sm hover:text-primary transition-colors" href="#">Projects</a>
+<a class="text-[#637588] dark:text-gray-400 text-sm hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-[#637588] dark:text-gray-400 text-sm hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-[#637588] dark:text-gray-400 text-sm hover:text-primary transition-colors" href="#">Careers</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-[#111418] dark:text-white font-bold text-base">Contact</h4>
+<div class="flex flex-col gap-2">
+<p class="text-[#637588] dark:text-gray-400 text-sm">1234 Innovation Blvd</p>
+<p class="text-[#637588] dark:text-gray-400 text-sm">Metropolis, NY 10012</p>
+<a class="text-[#637588] dark:text-gray-400 text-sm hover:text-primary transition-colors mt-2" href="mailto:info@constructcorp.com">info@constructcorp.com</a>
+<a class="text-[#637588] dark:text-gray-400 text-sm hover:text-primary transition-colors" href="tel:+15550123456">+1 (555) 012-3456</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-[#111418] dark:text-white font-bold text-base">Work With Us</h4>
+<p class="text-[#637588] dark:text-gray-400 text-sm mb-2">Ready to start your next big project? Let's build something great together.</p>
+<button class="flex w-fit cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold leading-normal">
+                    Get a Quote
+                </button>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto mt-12 pt-8 border-t border-[#e5e7eb] dark:border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[#9eaab7] dark:text-gray-500 text-xs">© 2023 Construct Corp. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-[#9eaab7] dark:text-gray-500 text-xs hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-[#9eaab7] dark:text-gray-500 text-xs hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>

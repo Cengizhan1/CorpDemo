@@ -1,0 +1,107 @@
+@model AdminDashboardViewModel
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Projeler</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">@Model.ProjectCount</p>
+            </div>
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-project-diagram text-blue-600"></i>
+            </div>
+        </div>
+        <a href="/admin/projectmanagement" class="text-blue-600 text-sm mt-3 inline-block hover:underline">Görüntüle &rarr;</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Ürünler</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">@Model.ProductCount</p>
+            </div>
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-box text-green-600"></i>
+            </div>
+        </div>
+        <a href="/admin/productmanagement" class="text-green-600 text-sm mt-3 inline-block hover:underline">Görüntüle &rarr;</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Kategoriler</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">@Model.CategoryCount</p>
+            </div>
+            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-folder text-purple-600"></i>
+            </div>
+        </div>
+        <a href="/admin/categorymanagement" class="text-purple-600 text-sm mt-3 inline-block hover:underline">Görüntüle &rarr;</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Galeri</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">@Model.GalleryCount</p>
+            </div>
+            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-images text-orange-600"></i>
+            </div>
+        </div>
+        <a href="/admin/gallerymanagement" class="text-orange-600 text-sm mt-3 inline-block hover:underline">Görüntüle &rarr;</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Etiketler</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">@Model.TagCount</p>
+            </div>
+            <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-tags text-teal-600"></i>
+            </div>
+        </div>
+        <a href="/admin/tagmanagement" class="text-teal-600 text-sm mt-3 inline-block hover:underline">Görüntüle &rarr;</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Ayarlar</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">@Model.SettingCount</p>
+            </div>
+            <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-sliders-h text-gray-600"></i>
+            </div>
+        </div>
+        <a href="/admin/settingmanagement" class="text-gray-600 text-sm mt-3 inline-block hover:underline">Görüntüle &rarr;</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Diller</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">@Model.LanguageCount</p>
+            </div>
+            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-language text-indigo-600"></i>
+            </div>
+        </div>
+        <a href="/admin/languagemanagement" class="text-indigo-600 text-sm mt-3 inline-block hover:underline">Görüntüle &rarr;</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Dosyalar</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">@Model.FileCount</p>
+            </div>
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-file-alt text-red-600"></i>
+            </div>
+        </div>
+        <a href="/admin/filemanagement" class="text-red-600 text-sm mt-3 inline-block hover:underline">Görüntüle &rarr;</a>
+    </div>
+</div>

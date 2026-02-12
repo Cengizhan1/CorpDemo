@@ -1,0 +1,92 @@
+@model ProductDto
+
+<div class="flex flex-1 flex-col justify-center px-6 lg:px-40 py-5">
+    <div class="flex flex-col max-w-[1200px] w-full self-center flex-1">
+        <!-- Breadcrumbs -->
+        <div class="flex flex-wrap gap-2 py-4 px-2">
+            <a asp-controller="Home" asp-action="Index" class="text-[#637588] dark:text-gray-400 hover:text-primary transition-colors text-sm font-medium leading-normal">Home</a>
+            <span class="text-[#637588] dark:text-gray-500 text-sm font-medium leading-normal">/</span>
+            <a asp-controller="Products" asp-action="Index" class="text-[#637588] dark:text-gray-400 hover:text-primary transition-colors text-sm font-medium leading-normal">Products</a>
+            <span class="text-[#637588] dark:text-gray-500 text-sm font-medium leading-normal">/</span>
+            <span class="text-[#111418] dark:text-white text-sm font-medium leading-normal">@Model.Name</span>
+        </div>
+
+        <!-- Product Hero -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 py-8 px-2">
+            <!-- Image -->
+            <div class="flex flex-col gap-4">
+                <div class="w-full aspect-square md:aspect-[4/3] bg-white dark:bg-[#1a232e] rounded-xl overflow-hidden shadow-sm border border-[#e5e7eb] dark:border-[#2a3441] flex items-center justify-center relative group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#f8f9fa] to-[#e9ecef] dark:from-[#2a3441] dark:to-[#1a232e]"></div>
+                    <div class="w-full h-full bg-center bg-contain bg-no-repeat relative z-10 transition-transform duration-500 group-hover:scale-105"
+                         style='background-image: url("@(Model.Image?.PublicUrl ?? "https://lh3.googleusercontent.com/aida-public/AB6AXuBoN7IrjJxHim3ebarchRuSbQSGF9VSxaDKsK6n_2dP5uJiyi9ZKxP5kWhdJddLFk7o60oUId4DzFjkVi7ybgijYJEzMu6q2EbDP7vWdhzMOLv8JYcC1QliH0dHpd59GHbavAj63UiWpDsgFxgojiaUwsiApKSiaiYimoQ2fdJ_VPT3NcZrCGo8omEwqkmfTH0mu-oXEApeYwDvPQnHproNkub0-uJPQqvZ87KOQaTeXLFnXsXWBcYF_TpIK5wYMBgukwz5bNiz4Ww")");'></div>
+                </div>
+                @if (Model.Images?.Any() == true)
+                {
+                    <div class="flex gap-4 overflow-x-auto pb-2">
+                        @foreach (var img in Model.Images)
+                        {
+                            <div class="h-20 w-20 flex-shrink-0 rounded-lg border border-[#e5e7eb] dark:border-[#2a3441] cursor-pointer bg-white dark:bg-[#1a232e] overflow-hidden opacity-70 hover:opacity-100 transition-opacity">
+                                <div class="w-full h-full bg-center bg-cover" style='background-image: url("@img.FileEntity?.PublicUrl");'></div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- Details -->
+            <div class="flex flex-col justify-start pt-2">
+                @if (Model.Category != null)
+                {
+                    <div class="mb-2">
+                        <span class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary ring-1 ring-inset ring-primary/20">
+                            @Model.Category.Name
+                        </span>
+                    </div>
+                }
+                <h1 class="text-[#111418] dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] mb-4">
+                    @Model.Name
+                </h1>
+                <p class="text-[#637588] dark:text-gray-300 text-lg font-normal leading-relaxed mb-8">
+                    @Model.Description
+                </p>
+
+                <div class="flex items-baseline gap-3 mb-8">
+                    <span class="text-3xl font-black text-[#111418] dark:text-white">@Model.Price.ToString("C")</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 mt-auto border-t border-[#f0f2f4] dark:border-[#2a3441] pt-8">
+                    <a asp-controller="Contact" asp-action="Index" class="flex min-w-[160px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary hover:bg-blue-600 text-white text-base font-bold leading-normal tracking-[0.015em] shadow-md transition-all">
+                        <span class="material-symbols-outlined mr-2 text-[20px]">request_quote</span>
+                        <span>Get a Quote</span>
+                    </a>
+                    @if (Model.Pdf != null)
+                    {
+                        <a href="@Model.Pdf.PublicUrl" target="_blank" class="flex min-w-[160px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-white dark:bg-[#2a3441] border border-[#dce0e5] dark:border-[#404b5a] text-[#111418] dark:text-white hover:bg-[#f8f9fa] dark:hover:bg-[#323d4d] text-base font-bold leading-normal tracking-[0.015em] transition-colors">
+                            <span class="material-symbols-outlined mr-2 text-[20px]">description</span>
+                            <span>Download Sheet</span>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Specifications -->
+        @if (!string.IsNullOrEmpty(Model.Specifications))
+        {
+            <div class="mt-16 px-2">
+                <div class="pb-3 mb-6">
+                    <div class="flex border-b border-[#dce0e5] dark:border-[#2a3441] gap-8">
+                        <span class="flex flex-col items-center justify-center border-b-[3px] border-b-[#111418] dark:border-b-primary text-[#111418] dark:text-white pb-[13px] pt-4 px-2">
+                            <p class="text-sm font-bold leading-normal tracking-[0.015em]">Specifications</p>
+                        </span>
+                    </div>
+                </div>
+                <div class="rounded-xl border border-[#dce0e5] dark:border-[#2a3441] overflow-hidden bg-white dark:bg-[#1a232e] p-6">
+                    <div class="prose dark:prose-invert max-w-none text-[#111418] dark:text-gray-300">
+                        @Html.Raw(Model.Specifications)
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

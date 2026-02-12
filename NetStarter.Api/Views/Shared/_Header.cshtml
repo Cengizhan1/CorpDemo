@@ -1,0 +1,45 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    bool IsActive(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase);
+    string NavClass(string name) => IsActive(name)
+        ? "text-primary text-sm font-bold leading-normal"
+        : "text-sm font-medium leading-normal text-[#111418] hover:text-primary dark:text-gray-300 dark:hover:text-white transition-colors";
+}
+
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] bg-white/95 px-6 py-4 backdrop-blur-md dark:border-b-[#2a3441] dark:bg-background-dark/95 lg:px-20">
+    <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3">
+        <div class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <span class="material-symbols-outlined" style="font-size: 28px;">apartment</span>
+        </div>
+        <h2 class="text-xl font-bold leading-tight tracking-[-0.015em] text-[#111418] dark:text-white">CorpVision</h2>
+    </a>
+    <div class="hidden flex-1 justify-end gap-8 md:flex">
+        <nav class="flex items-center gap-8">
+            <a class="@NavClass("Home")" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+            <a class="@NavClass("About")" asp-controller="About" asp-action="Index">Hakkimizda</a>
+            <a class="@NavClass("Projects")" asp-controller="Projects" asp-action="Index">Projeler</a>
+            <a class="@NavClass("Products")" asp-controller="Products" asp-action="Index">Urunler</a>
+            <a class="@NavClass("Gallery")" asp-controller="Gallery" asp-action="Index">Galeri</a>
+            <a class="@NavClass("Contact")" asp-controller="Contact" asp-action="Index">Iletisim</a>
+        </nav>
+        <a asp-controller="Contact" asp-action="Index" class="flex h-10 min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary px-5 text-sm font-bold leading-normal tracking-[0.015em] text-white transition-colors hover:bg-primary/90">
+            <span class="truncate">Iletisim</span>
+        </a>
+    </div>
+    <div class="flex items-center md:hidden">
+        <button id="mobile-menu-btn" class="text-[#111418] dark:text-white">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+</header>
+
+<div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-background-dark border-b border-[#f0f2f4] dark:border-[#2a3441] px-6 py-4">
+    <nav class="flex flex-col gap-4">
+        <a class="@NavClass("Home")" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+        <a class="@NavClass("About")" asp-controller="About" asp-action="Index">Hakkimizda</a>
+        <a class="@NavClass("Projects")" asp-controller="Projects" asp-action="Index">Projeler</a>
+        <a class="@NavClass("Products")" asp-controller="Products" asp-action="Index">Urunler</a>
+        <a class="@NavClass("Gallery")" asp-controller="Gallery" asp-action="Index">Galeri</a>
+        <a class="@NavClass("Contact")" asp-controller="Contact" asp-action="Index">Iletisim</a>
+    </nav>
+</div>

@@ -1,5 +1,6 @@
 using System.Text;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
@@ -27,7 +28,7 @@ try
             .WriteTo.File("logs/log-.txt", rollingInterval: RollingInterval.Day);
     });
 
-    builder.Services.AddControllers();
+    builder.Services.AddControllersWithViews();
     builder.Services.AddOpenApi();
 
     builder.Services.AddAuthentication(options =>
@@ -49,6 +50,15 @@ try
                 Encoding.UTF8.GetBytes(builder.Configuration["JwtSettings:SecretKey"]!)),
             ClockSkew = TimeSpan.Zero
         };
+    })
+    .AddCookie("AdminScheme", options =>
+    {
+        options.LoginPath = "/admin/auth/login";
+        options.LogoutPath = "/admin/auth/logout";
+        options.Cookie.Name = "AdminAuth";
+        options.Cookie.HttpOnly = true;
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.SlidingExpiration = true;
     });
 
     var allowedOrigins = builder.Configuration.GetSection("CorsSettings:AllowedOrigins").Get<string[]>() ?? ["*"];
@@ -103,6 +113,9 @@ try
     app.UseAuthentication();
     app.UseAuthorization();
     app.MapControllers().RequireRateLimiting("fixed");
+    app.MapControllerRoute(name: "admin", pattern: "admin/{controller=Dashboard}/{action=Index}/{id?}",
+        defaults: new { area = "Admin" });
+    app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
     app.MapHealthChecks("/health");
 
     app.Run();

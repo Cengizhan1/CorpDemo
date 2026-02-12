@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+.git/
+.gitignore
+logs/
+node_modules/
+**/wwwroot/uploads/
+*.md
+nul
+stitch_corporate_home_page/

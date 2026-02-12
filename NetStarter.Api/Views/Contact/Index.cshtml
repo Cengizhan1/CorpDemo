@@ -1,0 +1,110 @@
+@model ContactFormViewModel
+
+<!-- Page Header -->
+<section class="bg-neutral-50 dark:bg-background-dark py-10 px-4">
+    <div class="flex flex-col gap-4 text-center max-w-3xl mx-auto">
+        <h1 class="text-[#111418] dark:text-white text-4xl sm:text-5xl font-black tracking-tight">
+            Get in Touch
+        </h1>
+        <p class="text-[#637588] dark:text-gray-400 text-lg font-normal leading-relaxed">
+            Have an inquiry or some feedback for us? Fill out the form below to contact our team. We are here to help you grow your business.
+        </p>
+    </div>
+</section>
+
+<section class="py-10 px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-[1280px] mx-auto">
+        @if (TempData["Success"] != null)
+        {
+            <div class="mb-6 p-4 bg-green-100 text-green-800 rounded-lg text-center font-medium">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="bg-white dark:bg-[#1e2936] rounded-xl shadow-sm border border-[#dce0e5] overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                <!-- Form -->
+                <div class="p-8 sm:p-12 lg:p-16 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#dce0e5]">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-[#111418] dark:text-white mb-2">Send us a message</h3>
+                        <p class="text-[#637588] dark:text-gray-400">We'll get back to you within 24 hours.</p>
+                    </div>
+                    <form asp-action="Send" method="post" class="flex flex-col gap-6">
+                        <div class="flex flex-col sm:flex-row gap-5">
+                            <label class="flex flex-col flex-1 gap-2">
+                                <span class="text-[#111418] dark:text-gray-200 text-sm font-medium">Full Name</span>
+                                <input asp-for="Name" class="w-full h-12 px-4 rounded-lg border border-[#dce0e5] bg-white dark:bg-gray-800 text-[#111418] dark:text-white placeholder:text-[#637588] focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="John Doe" />
+                                <span asp-validation-for="Name" class="text-red-500 text-xs"></span>
+                            </label>
+                            <label class="flex flex-col flex-1 gap-2">
+                                <span class="text-[#111418] dark:text-gray-200 text-sm font-medium">Email Address</span>
+                                <input asp-for="Email" class="w-full h-12 px-4 rounded-lg border border-[#dce0e5] bg-white dark:bg-gray-800 text-[#111418] dark:text-white placeholder:text-[#637588] focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="john@company.com" />
+                                <span asp-validation-for="Email" class="text-red-500 text-xs"></span>
+                            </label>
+                        </div>
+                        <label class="flex flex-col gap-2">
+                            <span class="text-[#111418] dark:text-gray-200 text-sm font-medium">Subject</span>
+                            <input asp-for="Subject" class="w-full h-12 px-4 rounded-lg border border-[#dce0e5] bg-white dark:bg-gray-800 text-[#111418] dark:text-white placeholder:text-[#637588] focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="Subject" />
+                        </label>
+                        <label class="flex flex-col gap-2">
+                            <span class="text-[#111418] dark:text-gray-200 text-sm font-medium">Message</span>
+                            <textarea asp-for="Message" class="w-full min-h-[160px] p-4 rounded-lg border border-[#dce0e5] bg-white dark:bg-gray-800 text-[#111418] dark:text-white placeholder:text-[#637588] focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none resize-y" placeholder="Tell us more about your inquiry..."></textarea>
+                            <span asp-validation-for="Message" class="text-red-500 text-xs"></span>
+                        </label>
+                        <button type="submit" class="mt-2 h-12 bg-primary hover:bg-blue-600 text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <span class="material-symbols-outlined text-[20px]">send</span>
+                        </button>
+                    </form>
+                </div>
+                <!-- Contact Info -->
+                <div class="bg-gray-50 dark:bg-[#16202a] flex flex-col">
+                    <div class="p-8 sm:p-12 lg:p-16 flex flex-col gap-8 flex-1">
+                        <div>
+                            <h3 class="text-xl font-bold text-[#111418] dark:text-white mb-6">Contact Information</h3>
+                            <div class="flex flex-col gap-6">
+                                <div class="flex items-start gap-4 group">
+                                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                                        <span class="material-symbols-outlined">location_on</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-bold text-[#111418] dark:text-white">Headquarters</span>
+                                        <span class="text-[#637588] dark:text-gray-400 mt-1">123 Corporate Blvd, Suite 100<br />New York, NY 10012, United States</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 group">
+                                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                                        <span class="material-symbols-outlined">call</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-bold text-[#111418] dark:text-white">Phone</span>
+                                        <a class="text-[#637588] dark:text-gray-400 mt-1 hover:text-primary transition-colors" href="tel:+15551234567">+1 (555) 123-4567</a>
+                                        <span class="text-xs text-[#637588]/70 mt-0.5">Mon-Fri, 9am - 6pm EST</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 group">
+                                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                                        <span class="material-symbols-outlined">mail</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-bold text-[#111418] dark:text-white">Email</span>
+                                        <a class="text-[#637588] dark:text-gray-400 mt-1 hover:text-primary transition-colors" href="mailto:support@corpvision.com">support@corpvision.com</a>
+                                        <a class="text-[#637588] dark:text-gray-400 mt-0.5 hover:text-primary transition-colors" href="mailto:sales@corpvision.com">sales@corpvision.com</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-64 lg:h-80 bg-gray-200 dark:bg-gray-700">
+                        <img alt="Map view of New York City showing office location" class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeTWl8n8jMV7gDVhH0nqfvSD8wX8beTfGVUO7NuxKbnzZhUT9t_P5GpCFUdfvYmkVJWYUiYa4ZDc_d8cIgmo5BxNx6cjPCYP-2280_PgRWkg9MjhOQVqNxpolT-dszSRr53atbPpYNA1DREy4jpZwvZ-7BnvP6kXhtz-J4qrmhWyLBIGXl66YETBHSN3dmtouDI0hGaDnZL2yB8iB_uEZn1KEPk5EP1bUXwK2OdjaLoFATbUUFqzpNT9hWWD9h15UTgPL0MEDgDk8" />
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="bg-primary text-white p-3 rounded-full shadow-lg transform -translate-y-4">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,51 @@
+<footer class="bg-[#111921] pt-16 pb-10 text-white">
+    <div class="container mx-auto px-4 lg:px-20">
+        <div class="grid grid-cols-1 gap-12 border-b border-gray-800 pb-12 lg:grid-cols-4">
+            <div class="flex flex-col gap-4">
+                <a asp-controller="Home" asp-action="Index" class="flex items-center gap-2">
+                    <div class="flex size-8 items-center justify-center rounded bg-primary text-white">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">apartment</span>
+                    </div>
+                    <h3 class="text-lg font-bold">CorpVision</h3>
+                </a>
+                <p class="text-sm leading-relaxed text-gray-400">
+                    Leading global innovation since 1995. We are committed to sustainable growth and excellence in every project we undertake.
+                </p>
+            </div>
+            <div>
+                <h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Company</h4>
+                <ul class="flex flex-col gap-3 text-sm text-gray-400">
+                    <li><a class="hover:text-primary transition-colors" asp-controller="About" asp-action="Index">Hakkimizda</a></li>
+                    <li><a class="hover:text-primary transition-colors" asp-controller="Projects" asp-action="Index">Projeler</a></li>
+                    <li><a class="hover:text-primary transition-colors" asp-controller="Gallery" asp-action="Index">Galeri</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Services</h4>
+                <ul class="flex flex-col gap-3 text-sm text-gray-400">
+                    <li><a class="hover:text-primary transition-colors" asp-controller="Products" asp-action="Index">Urunler</a></li>
+                    <li><a class="hover:text-primary transition-colors" asp-controller="Contact" asp-action="Index">Iletisim</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Stay Updated</h4>
+                <p class="mb-4 text-sm text-gray-400">Subscribe to our newsletter for the latest insights.</p>
+                <form class="flex flex-col gap-2">
+                    <input class="h-10 w-full rounded-md border-gray-700 bg-gray-800 px-3 text-sm text-white placeholder-gray-500 focus:border-primary focus:ring-primary" placeholder="Enter your email" type="email" />
+                    <button class="h-10 rounded-md bg-primary px-4 text-sm font-bold text-white hover:bg-primary/90" type="button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="mt-8 flex flex-col items-center justify-between gap-4 text-sm text-gray-500 md:flex-row">
+            <p>&copy; @DateTime.Now.Year CorpVision Inc. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="hover:text-white" href="#">Privacy Policy</a>
+                <a class="hover:text-white" href="#">Terms of Service</a>
+            </div>
+            <div class="flex gap-4">
+                <a class="text-gray-400 hover:text-white" href="#"><span class="material-symbols-outlined" style="font-size: 20px;">public</span></a>
+                <a class="text-gray-400 hover:text-white" href="#"><span class="material-symbols-outlined" style="font-size: 20px;">mail</span></a>
+            </div>
+        </div>
+    </div>
+</footer>
