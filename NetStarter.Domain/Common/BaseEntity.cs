@@ -6,6 +6,7 @@ public abstract class BaseEntity<TKey> : IAuditable
     public DateTime CreatedDate { get; set; }
     public DateTime? UpdatedDate { get; set; }
     public bool IsDeleted { get; set; }
+    public uint RowVersion { get; set; }
 }
 
 public abstract class BaseEntity : BaseEntity<Guid> { }

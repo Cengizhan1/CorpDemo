@@ -14,5 +14,11 @@ public class SampleEntityConfiguration : IEntityTypeConfiguration<SampleEntity>
 
         builder.Property(x => x.Description)
             .HasMaxLength(1000);
+
+        builder.Property(x => x.Slug)
+            .IsRequired()
+            .HasMaxLength(400);
+
+        builder.HasIndex(x => x.Slug).IsUnique();
     }
 }

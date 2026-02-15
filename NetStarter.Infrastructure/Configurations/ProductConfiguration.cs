@@ -39,6 +39,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(x => x.MetaDescription)
             .HasMaxLength(500);
 
+        builder.HasIndex(x => x.CategoryId);
+
         builder.HasOne(x => x.Category)
             .WithMany(x => x.Products)
             .HasForeignKey(x => x.CategoryId)

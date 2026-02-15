@@ -1,14 +1,16 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using NetStarter.Api.ViewModels.Admin;
 using NetStarter.Application.DTOs.Auth;
 using NetStarter.Application.Interfaces;
 
-namespace NetStarter.Api.Controllers.Web.Admin;
+namespace NetStarter.Api.Controllers.Admin;
 
 [Area("Admin")]
 [Route("admin/[controller]")]
+[EnableRateLimiting("auth")]
 public class AuthController : Controller
 {
     private readonly IAuthService _authService;

@@ -3,7 +3,7 @@ using NetStarter.Api.ViewModels;
 using NetStarter.Application.DTOs.Common;
 using NetStarter.Application.Interfaces;
 
-namespace NetStarter.Api.Controllers.Web;
+namespace NetStarter.Api.Controllers;
 
 public class ProductsController : Controller
 {
@@ -16,33 +16,15 @@ public class ProductsController : Controller
         _productCategoryService = productCategoryService;
     }
 
-    public async Task<IActionResult> Index(Guid? categoryId, int page = 1)
+    public async Task<IActionResult> Index([FromQuery] PaginationRequest pagination, Guid? categoryId)
     {
-        var categoriesResult = await _productCategoryService.GetAllAsync(new PaginationRequest { Page = 1, PageSize = 50 });
-
-        PaginatedResult<Application.DTOs.Product.ProductDto> products;
-
-        if (categoryId.HasValue)
-        {
-            var catProducts = await _productService.GetByCategoryAsync(categoryId.Value);
-            products = new PaginatedResult<Application.DTOs.Product.ProductDto>
-            {
-                Items = catProducts.Data ?? [],
-                TotalCount = catProducts.Data?.Count ?? 0,
-                Page = 1,
-                PageSize = 50
-            };
-        }
-        else
-        {
-            var result = await _productService.GetAllAsync(new PaginationRequest { Page = page, PageSize = 12 });
-            products = result.Data ?? new PaginatedResult<Application.DTOs.Product.ProductDto>();
-        }
+        var categoriesResult = await _productCategoryService.GetAllAsync(new PaginationRequest { PageSize = 50 });
+        var result = await _productService.GetAllAsync(pagination, categoryId);
 
         var model = new ProductsViewModel
         {
             Categories = categoriesResult.Data?.Items ?? [],
-            Products = products,
+            Products = result.Data ?? new PaginatedResult<Application.DTOs.Product.ProductDto>(),
             SelectedCategoryId = categoryId
         };
 

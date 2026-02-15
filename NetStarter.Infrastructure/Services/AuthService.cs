@@ -117,6 +117,11 @@ public class AuthService : IAuthService
 
         var refreshTokenExpirationDays = _configuration.GetValue("JwtSettings:RefreshTokenExpirationDays", 7);
 
+        var expiredTokens = await _context.Set<RefreshToken>()
+            .Where(x => x.UserId == user.Id && (x.IsRevoked || x.ExpiresAt <= DateTime.UtcNow))
+            .ToListAsync();
+        _context.Set<RefreshToken>().RemoveRange(expiredTokens);
+
         _context.Set<RefreshToken>().Add(new RefreshToken
         {
             Token = refreshToken,

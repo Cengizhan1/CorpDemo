@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using NetStarter.Api.ViewModels;
 
-namespace NetStarter.Api.Controllers.Web;
+namespace NetStarter.Api.Controllers;
 
 public class ContactController : Controller
 {

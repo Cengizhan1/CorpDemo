@@ -8,6 +8,8 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=NetStarterDb;Username=postgres;Password=postgres
+      - JwtSettings__SecretKey=CHANGE_ME_IN_PRODUCTION_MIN_32_CHARS!!
+      - CorsSettings__AllowedOrigins__0=https://yourdomain.com
       - CacheSettings__ConnectionString=redis:6379
       - FileStorageSettings__Provider=local
     depends_on:

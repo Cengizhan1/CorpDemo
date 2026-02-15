@@ -6,7 +6,7 @@ using NetStarter.Application.DTOs.Gallery;
 using NetStarter.Application.Interfaces;
 using NetStarter.Domain.Enums;
 
-namespace NetStarter.Api.Controllers.Web.Admin;
+namespace NetStarter.Api.Controllers.Admin;
 
 [Area("Admin")]
 [Authorize(AuthenticationSchemes = "AdminScheme")]
@@ -120,7 +120,7 @@ public class GalleryManagementController : Controller
     private async Task<GalleryFormViewModel> BuildFormAsync()
     {
         var tags = await _tagService.GetByModuleAsync(ModuleType.Gallery);
-        var files = await _fileService.GetAllAsync(new PaginationRequest { Page = 1, PageSize = 50 });
+        var files = await _fileService.GetAllAsync(new PaginationRequest { PageSize = 50 });
 
         return new GalleryFormViewModel
         {

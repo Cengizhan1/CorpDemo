@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace NetStarter.Api.Controllers.Web;
+namespace NetStarter.Api.Controllers;
 
 public class AboutController : Controller
 {

@@ -105,18 +105,38 @@ public class ProjectService
         return ApiResponse<ProjectDto>.Succeed(MapToDto(entity));
     }
 
-    public async Task<ApiResponse<List<ProjectDto>>> GetByTagAsync(Guid tagId)
+    public async Task<ApiResponse<PaginatedResult<ProjectDto>>> GetAllAsync(
+        PaginationRequest request, Guid? tagId)
     {
-        var entities = await BuildQuery()
-            .Where(x => x.Tags.Any(t => t.TagId == tagId))
+        var query = BuildQuery().AsQueryable();
+
+        if (tagId.HasValue)
+            query = query.Where(x => x.Tags.Any(t => t.TagId == tagId.Value));
+
+        var orderedQuery = query
             .OrderByDescending(x => x.DisplayOrder)
-            .ThenByDescending(x => x.CreatedDate)
+            .ThenByDescending(x => x.CreatedDate);
+
+        var totalCount = await orderedQuery.CountAsync();
+
+        var items = await orderedQuery
+            .Skip((request.Page - 1) * request.PageSize)
+            .Take(request.PageSize)
             .ToListAsync();
 
-        var dtos = entities.Select(MapToDto).ToList();
+        var result = new PaginatedResult<ProjectDto>
+        {
+            Items = items.Select(MapToDto).ToList(),
+            TotalCount = totalCount,
+            Page = request.Page,
+            PageSize = request.PageSize
+        };
 
-        return ApiResponse<List<ProjectDto>>.Succeed(dtos);
+        return ApiResponse<PaginatedResult<ProjectDto>>.Succeed(result);
     }
+
+    public override Task<ApiResponse<PaginatedResult<ProjectDto>>> GetAllAsync(PaginationRequest request)
+        => GetAllAsync(request, null);
 
     public override async Task<ApiResponse<ProjectDto>> CreateAsync(CreateProjectRequest request)
     {

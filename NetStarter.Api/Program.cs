@@ -1,9 +1,8 @@
-using System.Text;
+using System.IO.Compression;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.ResponseCompression;
 using NetStarter.Api.Middleware;
 using NetStarter.Application.Registration;
 using NetStarter.Infrastructure.Context;
@@ -29,28 +28,8 @@ try
     });
 
     builder.Services.AddControllersWithViews();
-    builder.Services.AddOpenApi();
 
-    builder.Services.AddAuthentication(options =>
-    {
-        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-    })
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["JwtSettings:Issuer"],
-            ValidAudience = builder.Configuration["JwtSettings:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(builder.Configuration["JwtSettings:SecretKey"]!)),
-            ClockSkew = TimeSpan.Zero
-        };
-    })
+    builder.Services.AddAuthentication("AdminScheme")
     .AddCookie("AdminScheme", options =>
     {
         options.LoginPath = "/admin/auth/login";
@@ -75,6 +54,8 @@ try
 
     var permitLimit = builder.Configuration.GetValue("RateLimitSettings:PermitLimit", 100);
     var windowInSeconds = builder.Configuration.GetValue("RateLimitSettings:WindowInSeconds", 60);
+    var authPermitLimit = builder.Configuration.GetValue("RateLimitSettings:AuthPermitLimit", 10);
+    var authWindowInSeconds = builder.Configuration.GetValue("RateLimitSettings:AuthWindowInSeconds", 60);
     builder.Services.AddRateLimiter(options =>
     {
         options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -85,6 +66,28 @@ try
             limiterOptions.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
             limiterOptions.QueueLimit = 0;
         });
+        options.AddFixedWindowLimiter("auth", limiterOptions =>
+        {
+            limiterOptions.PermitLimit = authPermitLimit;
+            limiterOptions.Window = TimeSpan.FromSeconds(authWindowInSeconds);
+            limiterOptions.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+            limiterOptions.QueueLimit = 0;
+        });
+    });
+
+    builder.Services.AddResponseCompression(options =>
+    {
+        options.EnableForHttps = true;
+        options.Providers.Add<BrotliCompressionProvider>();
+        options.Providers.Add<GzipCompressionProvider>();
+    });
+    builder.Services.Configure<BrotliCompressionProviderOptions>(options =>
+    {
+        options.Level = CompressionLevel.Fastest;
+    });
+    builder.Services.Configure<GzipCompressionProviderOptions>(options =>
+    {
+        options.Level = CompressionLevel.SmallestSize;
     });
 
     builder.Services.AddHttpContextAccessor();
@@ -99,11 +102,7 @@ try
         await SeedData.InitializeAsync(scope.ServiceProvider);
     }
 
-    if (app.Environment.IsDevelopment())
-    {
-        app.MapOpenApi();
-    }
-
+    app.UseResponseCompression();
     app.UseSerilogRequestLogging();
     app.UseMiddleware<ExceptionHandlingMiddleware>();
     app.UseHttpsRedirection();

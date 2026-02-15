@@ -23,6 +23,17 @@ public class AppDbContext : IdentityDbContext<AppUser>
                 modelBuilder.Entity(entityType.ClrType)
                     .HasQueryFilter(CreateSoftDeleteFilter(entityType.ClrType));
             }
+
+            var rowVersionProperty = entityType.ClrType.GetProperty("RowVersion");
+            if (rowVersionProperty != null && rowVersionProperty.PropertyType == typeof(uint))
+            {
+                modelBuilder.Entity(entityType.ClrType)
+                    .Property<uint>("RowVersion")
+                    .HasColumnName("xmin")
+                    .HasColumnType("xid")
+                    .ValueGeneratedOnAddOrUpdate()
+                    .IsConcurrencyToken();
+            }
         }
     }
 

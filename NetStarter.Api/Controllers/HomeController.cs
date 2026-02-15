@@ -3,7 +3,7 @@ using NetStarter.Api.ViewModels;
 using NetStarter.Application.DTOs.Common;
 using NetStarter.Application.Interfaces;
 
-namespace NetStarter.Api.Controllers.Web;
+namespace NetStarter.Api.Controllers;
 
 public class HomeController : Controller
 {
@@ -16,7 +16,7 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
-        var result = await _projectService.GetAllAsync(new PaginationRequest { Page = 1, PageSize = 3 });
+        var result = await _projectService.GetAllAsync(new PaginationRequest { PageSize = 3 });
 
         var model = new HomeViewModel
         {

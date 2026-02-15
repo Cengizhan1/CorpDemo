@@ -8,5 +8,5 @@ public interface IGalleryService
     : ICrudService<Gallery, GalleryDto, CreateGalleryRequest, UpdateGalleryRequest>
 {
     Task<ApiResponse<GalleryDto>> GetBySlugAsync(string slug);
-    Task<ApiResponse<List<GalleryDto>>> GetByTagAsync(Guid tagId);
+    Task<ApiResponse<PaginatedResult<GalleryDto>>> GetAllAsync(PaginationRequest request, Guid? tagId);
 }

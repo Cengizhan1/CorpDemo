@@ -4,7 +4,7 @@ using NetStarter.Api.ViewModels.Admin;
 using NetStarter.Application.DTOs.Common;
 using NetStarter.Application.Interfaces;
 
-namespace NetStarter.Api.Controllers.Web.Admin;
+namespace NetStarter.Api.Controllers.Admin;
 
 [Area("Admin")]
 [Authorize(AuthenticationSchemes = "AdminScheme")]

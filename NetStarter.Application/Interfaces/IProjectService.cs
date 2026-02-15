@@ -8,5 +8,5 @@ public interface IProjectService
     : ICrudService<Project, ProjectDto, CreateProjectRequest, UpdateProjectRequest>
 {
     Task<ApiResponse<ProjectDto>> GetBySlugAsync(string slug);
-    Task<ApiResponse<List<ProjectDto>>> GetByTagAsync(Guid tagId);
+    Task<ApiResponse<PaginatedResult<ProjectDto>>> GetAllAsync(PaginationRequest request, Guid? tagId);
 }

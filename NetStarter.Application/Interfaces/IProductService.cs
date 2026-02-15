@@ -7,6 +7,6 @@ namespace NetStarter.Application.Interfaces;
 public interface IProductService
     : ICrudService<Product, ProductDto, CreateProductRequest, UpdateProductRequest>
 {
-    Task<ApiResponse<List<ProductDto>>> GetByCategoryAsync(Guid categoryId);
+    Task<ApiResponse<PaginatedResult<ProductDto>>> GetAllAsync(PaginationRequest request, Guid? categoryId);
     Task<ApiResponse<ProductDto>> GetBySlugAsync(string slug);
 }

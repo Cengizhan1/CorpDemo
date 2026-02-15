@@ -104,18 +104,38 @@ public class ProductService
         return dto;
     }
 
-    public async Task<ApiResponse<List<ProductDto>>> GetByCategoryAsync(Guid categoryId)
+    public async Task<ApiResponse<PaginatedResult<ProductDto>>> GetAllAsync(
+        PaginationRequest request, Guid? categoryId)
     {
-        var entities = await BuildQuery()
-            .Where(x => x.CategoryId == categoryId)
+        var query = BuildQuery().AsQueryable();
+
+        if (categoryId.HasValue)
+            query = query.Where(x => x.CategoryId == categoryId.Value);
+
+        var orderedQuery = query
             .OrderByDescending(x => x.DisplayOrder)
-            .ThenByDescending(x => x.CreatedDate)
+            .ThenByDescending(x => x.CreatedDate);
+
+        var totalCount = await orderedQuery.CountAsync();
+
+        var items = await orderedQuery
+            .Skip((request.Page - 1) * request.PageSize)
+            .Take(request.PageSize)
             .ToListAsync();
 
-        var dtos = entities.Select(MapToDto).ToList();
+        var result = new PaginatedResult<ProductDto>
+        {
+            Items = items.Select(MapToDto).ToList(),
+            TotalCount = totalCount,
+            Page = request.Page,
+            PageSize = request.PageSize
+        };
 
-        return ApiResponse<List<ProductDto>>.Succeed(dtos);
+        return ApiResponse<PaginatedResult<ProductDto>>.Succeed(result);
     }
+
+    public override Task<ApiResponse<PaginatedResult<ProductDto>>> GetAllAsync(PaginationRequest request)
+        => GetAllAsync(request, null);
 
     public async Task<ApiResponse<ProductDto>> GetBySlugAsync(string slug)
     {

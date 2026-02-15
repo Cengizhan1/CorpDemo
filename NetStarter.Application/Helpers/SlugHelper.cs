@@ -42,6 +42,14 @@ public static partial class SlugHelper
         slug = MultipleDashRegex().Replace(slug, "-");
         slug = slug.Trim('-');
 
+        if (slug.Length > 200)
+        {
+            slug = slug[..200];
+            var lastDash = slug.LastIndexOf('-');
+            if (lastDash > 0)
+                slug = slug[..lastDash];
+        }
+
         return slug;
     }
 
